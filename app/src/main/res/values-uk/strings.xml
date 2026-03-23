@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Бронювання отелю</string>
+    <string name="name_label">"Ім'я"</string>>
+    <string name="surname_label">Прізвище</string>>
+    <string name="second_name_label">"Ім'я другого гостя"</string>
+    <string name="second_surname_label">Прізвище другого гостя</string>
+    <string name="date_label">Дата</string>
+    <string name="date_hint">Виберіть Дату</string>
+    <string name="room_label">Тип кімнати</string>
+    <string-array name="room_types">
+        <item>Одномісний</item>
+        <item>Двомісний</item>
+    </string-array>
+    <string name="name_hint">"Введіть Ім'я"</string>>
+    <string name="surname_hint">Введіть Прізвище</string>>
+    <string name="button_text">Підтвердити</string>>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Hotel Booking</string>
+    <string name="name_label">Name</string>
+    <string name="surname_label">Surname</string>
+    <string name="second_name_label">Second guest name</string>
+    <string name="second_surname_label">Second guest surname</string>
+    <string name="date_label">Date</string>
+    <string name="date_hint">Select Date</string>
+    <string name="room_label">Room type</string>
+    <string-array name="room_types">
+        <item>single room</item>
+        <item>twin room</item>
+    </string-array>
+    <string name="name_hint">Enter Name</string>
+    <string name="surname_hint">Enter Surname</string>
+    <string name="button_text">Sumbit</string>
+
+
+</resources>

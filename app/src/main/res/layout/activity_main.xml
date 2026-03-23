@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View"/>
+        <variable name="guest" type="com.example.booking_binding.Booking"/>
+    </data>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/main"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:context=".MainActivity">
+
+            <TextView
+                android:id="@+id/dateLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="60dp"
+                android:text="@string/date_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/dateInput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="40dp"
+                android:autofillHints="off"
+                android:ems="10"
+                android:hint="@string/date_hint"
+                android:inputType="date"
+                android:text='@{guest.checkInDate != null ? guest.checkInDate.toString() : ""}'
+                app:layout_constraintBottom_toBottomOf="@id/dateLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/dateLabel" />
+
+            <TextView
+                android:id="@+id/nameLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="40dp"
+                android:text="@string/name_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dateLabel" />
+
+            <EditText
+                android:id="@+id/nameInput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="40dp"
+                android:autofillHints="name"
+                android:ems="10"
+                android:hint="@string/name_hint"
+                android:inputType="text"
+                android:text="@={guest.firstGuestName}"
+                app:layout_constraintBottom_toBottomOf="@id/nameLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/nameLabel" />
+
+            <TextView
+                android:id="@+id/surnameLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="40dp"
+                android:text="@string/surname_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/nameLabel" />
+
+            <EditText
+                android:id="@+id/surnameInput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="40dp"
+                android:autofillHints="familyName"
+                android:ems="10"
+                android:hint="@string/surname_hint"
+                android:inputType="text"
+                android:text="@={guest.firstGuestSurname}"
+                app:layout_constraintBottom_toBottomOf="@id/surnameLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/surnameLabel" />
+
+            <TextView
+                android:id="@+id/roomTypeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="40dp"
+                android:text="@string/room_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/surnameLabel" />
+
+            <Spinner
+                android:id="@+id/spinner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:entries="@array/room_types"
+                app:layout_constraintBottom_toBottomOf="@id/roomTypeLabel"
+                app:layout_constraintEnd_toEndOf="@+id/surnameInput"
+                app:layout_constraintTop_toTopOf="@id/roomTypeLabel" />
+
+            <TextView
+                android:id="@+id/secondNameLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="40dp"
+                android:text="@string/second_name_label"
+                android:visibility='@{guest.roomType.equals("Двомісний") ? View.VISIBLE : View.GONE}'
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/roomTypeLabel" />
+
+            <EditText
+                android:id="@+id/secondNameInput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:autofillHints="name"
+                android:ems="10"
+                android:hint="@string/name_hint"
+                android:inputType="text"
+                android:text="@={guest.secondGuestName}"
+                android:visibility='@{guest.roomType.equals("Двомісний") ? View.VISIBLE : View.GONE}'
+                app:layout_constraintBottom_toBottomOf="@id/secondNameLabel"
+                app:layout_constraintStart_toEndOf="@+id/secondNameLabel"
+                app:layout_constraintTop_toTopOf="@id/secondNameLabel" />
+
+            <TextView
+                android:id="@+id/secondSurnameLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="40dp"
+                android:text="@string/second_surname_label"
+                android:visibility='@{guest.roomType.equals("Двомісний") ? View.VISIBLE : View.GONE}'
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/secondNameLabel" />
+
+            <EditText
+                android:id="@+id/secondSurnameInput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:autofillHints="familyName"
+                android:ems="10"
+                android:hint="@string/surname_hint"
+                android:inputType="text"
+                android:text="@={guest.secondGuestSurname}"
+                android:visibility='@{guest.roomType.equals("Двомісний") ? View.VISIBLE : View.GONE}'
+                app:layout_constraintBottom_toBottomOf="@id/secondSurnameLabel"
+                app:layout_constraintStart_toEndOf="@+id/secondSurnameLabel"
+                app:layout_constraintTop_toTopOf="@id/secondSurnameLabel" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</layout>
